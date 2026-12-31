@@ -1,18 +1,24 @@
-import React from 'react'
-import { ToastContainer, toast } from 'react-toastify';
+import { useContext } from 'react'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 import Login from './Pages/Login'
-import {AdminContext} from './Context/AppContext'
+import Navbar from './Components/Navbar'
+import { AdminContext } from './Context/AdminContext'
 
 const App = () => {
+  const { aToken } = useContext(AdminContext)
 
-const {aToken} = useContext(AdminContext)
-
-  return aToken ? (
-    <div >
+  return (
+    <>
       <ToastContainer />
-    </div>
-  ) : (
-    <Login />
+      {aToken ? (
+        <div className='bg-[#f8f9fd]'>
+          <Navbar />
+        </div>
+      ) : (
+        <Login />
+      )}
+    </>
   )
 }
 
