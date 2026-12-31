@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { assets } from '../assets/assets'
 import { AdminContext } from '../Context/AdminContext'
 import axios from 'axios'
+import { toast } from 'react-toastify'
 
 const Login = () => {
 
@@ -9,7 +10,7 @@ const Login = () => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
 
-    const { setatoken, backendUrl } = useContext(AdminContext)
+    const { setAToken, backendUrl } = useContext(AdminContext)
 
    const handleSubmitHandler = async (e) => {
         e.preventDefault()
@@ -18,10 +19,13 @@ const Login = () => {
             if ( state === 'Admin') {
                 const {data} = await axios.post(backendUrl + '/api/admin/login', { email, password })
                 if (data.success) {
-                    console.log(data.token);
+                    localStorage.setItem('aToken', data.token);
+                    setAToken(data.token);
+                } else {
+                    toast.error(data.message);
                 }
 
-            } else if (state === 'Doctor') {
+            } else   {
                 // Handle doctor login logic
             }
 
