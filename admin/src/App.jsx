@@ -4,6 +4,12 @@ import 'react-toastify/dist/ReactToastify.css'
 import Login from './Pages/Login'
 import Navbar from './Components/Navbar'
 import { AdminContext } from './Context/AdminContext'
+import Sidebar from './Components/Sidebar'
+import { Route, Routes } from 'react-router-dom'
+import DashBoard from './Pages/Admin/DashBoard'
+import AllAppointment from './Pages/Admin/AllAppointment'
+import AddDoctor from './Pages/Admin/AddDoctor'
+import DoctorList from './Pages/Admin/DoctorList'
 
 const App = () => {
   const { aToken } = useContext(AdminContext)
@@ -14,6 +20,20 @@ const App = () => {
       {aToken ? (
         <div className='bg-[#f8f9fd]'>
           <Navbar />
+
+          <div className='flex items-start'>
+            <Sidebar />
+        
+            <Routes>
+              <Route path='/' element={<></>} />
+              <Route path='/' element={<DashBoard />} />
+               <Route path='/allappointments' element={<AllAppointment />} />
+              <Route path='/adddoctor' element={<AddDoctor />} />
+              <Route path='/doctorlist' element={<DoctorList />} />
+            </Routes>
+          </div>
+
+
         </div>
       ) : (
         <Login />
