@@ -4,8 +4,14 @@ import { createContext } from 'react'
 export const AdminContext = createContext()
 
 const AdminContextProvider = (props) => {
-    const value = {
 
+    const [atoken, setatoken] = useState('')
+
+    const backendUrl = import.meta.env.VITE_BACKEND_URL
+
+    const value = {
+        atoken, setatoken,
+        backendUrl
     }
 
     return (
