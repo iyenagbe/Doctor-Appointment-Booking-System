@@ -9,16 +9,23 @@ const Login = () => {
         <form className='min-h-[80vh] flex items-center'>
             <div className='flex flex-col gap-3 m-auto items-start p-8 min-w-[340px] sm:min-w-96 border rounded-xl text-[#5e5e5e] text-sm shadow-lg'>
                 <p className='text-2xl  font-semibold m-auto'><span className='text-green-500'> {state} </span> Login</p>
-                <div>
+                <div className='w-full'>
                     <p>Email</p>
-                    <input type="email" required />
+                    <input className='border border-[#dadada] rounded w-full p-2 mt-1' type="email" required />
                 </div>
 
-                <div>
+                <div className='w-full'>
                     <p>Password</p>
-                    <input type="password" required />
+                    <input className='border border-[#dadada] rounded w-full p-2 mt-1' type="password" required />
                 </div>
-                <button>Login</button>
+                <button className='bg-green-500 text-white py-2 w-full  rounded-md text-base hover:bg-green-600'>Login</button>
+
+                {
+                    state === 'Admin' ?
+                    <p>Doctor Login <span className='text-green-500 hover:underline cursor-pointer' onClick={() => setState('Doctor')}>Click here</span></p>
+                    :
+                    <p>Admin Login <span className='text-green-500 hover:underline cursor-pointer' onClick={() => setState('Admin')}>Click here</span></p>
+                }
             </div>
         </form>
     )
