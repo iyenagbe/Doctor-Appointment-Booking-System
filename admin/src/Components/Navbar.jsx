@@ -3,6 +3,7 @@ import { assets } from '../assets/assets'
 import {AdminContext} from '../Context/AdminContext'
 
 
+
 const Navbar = () => {
 
     const {aToken} = useContext(AdminContext)
@@ -11,7 +12,7 @@ const Navbar = () => {
 
     <div>
         <div>
-            <img src={assets.logo} alt="" />
+            <img src={assets.logo} alt="logo" />
             <p>{aToken ? 'Admin' : 'Doctor'}</p>
         </div>
 

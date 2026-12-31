@@ -12,12 +12,12 @@ const Login = () => {
 
     const { setAToken, backendUrl } = useContext(AdminContext)
 
-   const handleSubmitHandler = async (e) => {
+    const handleSubmitHandler = async (e) => {
         e.preventDefault()
 
         try {
-            if ( state === 'Admin') {
-                const {data} = await axios.post(backendUrl + '/api/admin/login', { email, password })
+            if (state === 'Admin') {
+                const { data } = await axios.post(backendUrl + '/api/admin/login', { email, password })
                 if (data.success) {
                     localStorage.setItem('aToken', data.token);
                     setAToken(data.token);
@@ -25,14 +25,15 @@ const Login = () => {
                     toast.error(data.message);
                 }
 
-            } else   {
+            } else {
                 // Handle doctor login logic
             }
 
         } catch (error) {
             console.error('Login error:', error)
+            toast.error(error.response?.data?.message || error.message)
         }
-   }
+    }
 
 
 
@@ -42,12 +43,12 @@ const Login = () => {
                 <p className='text-2xl  font-semibold m-auto'><span className='text-green-500'> {state} </span> Login</p>
                 <div className='w-full'>
                     <p>Email</p>
-                    <input onChange={(e) => setEmail(e.target.value)} value={email} className='border border-[#dadada] rounded w-full p-2 mt-1' type="email" required />
+                    <input onChange={(event) => setEmail(event.target.value)} value={email} className='border border-[#dadada] rounded w-full p-2 mt-1' type="email" required />
                 </div>
 
                 <div className='w-full'>
                     <p>Password</p>
-                    <input onChange={(e) => setPassword(e.target.value)} value={password} className='border border-[#dadada] rounded w-full p-2 mt-1' type="password" required />
+                    <input onChange={(event) => setPassword(event.target.value)} value={password} className='border border-[#dadada] rounded w-full p-2 mt-1' type="password" required />
                 </div>
                 <button className='bg-green-500 text-white py-2 w-full  rounded-md text-base hover:bg-green-600'>Login</button>
 
