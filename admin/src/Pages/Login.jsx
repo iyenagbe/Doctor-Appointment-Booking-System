@@ -1,17 +1,27 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import { assets } from '../assets/assets'
 
 const Login = () => {
-    
+
     const [state, setState] = useState('Admin')
 
-        return (
-            <form>
+    return (
+        <form className='min-h-[80vh] flex items-center'>
+            <div className='flex flex-col gap-3 m-auto items-start p-8 min-w-[340px] sm:min-w-96 border rounded-xl text-[#5e5e5e] text-sm shadow-lg'>
+                <p className='text-2xl  font-semibold m-auto'><span className='text-green-500'> {state} </span> Login</p>
                 <div>
-                    <p><span> {state} </span> Login</p>
+                    <p>Email</p>
+                    <input type="email" required />
                 </div>
-            </form>
-        )
-    }
+
+                <div>
+                    <p>Password</p>
+                    <input type="password" required />
+                </div>
+                <button>Login</button>
+            </div>
+        </form>
+    )
+}
 
 export default Login
