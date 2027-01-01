@@ -26,10 +26,10 @@ const App = () => {
         
             <Routes>
               <Route path='/' element={<></>} />
-              <Route path='/' element={<DashBoard />} />
-               <Route path='/allappointments' element={<AllAppointment />} />
-              <Route path='/adddoctor' element={<AddDoctor />} />
-              <Route path='/doctorlist' element={<DoctorList />} />
+              <Route path='/admin-dashboard' element={<DashBoard />} />
+               <Route path='/all-appointments' element={<AllAppointment />} />
+              <Route path='/add-doctor' element={<AddDoctor />} />
+              <Route path='/doctor-list' element={<DoctorList />} />
             </Routes>
           </div>
 

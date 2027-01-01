@@ -5,7 +5,9 @@ const DashBoard = () => {
 
 
   return (
-    <>first</>
+    <div>
+        <h1>Dashboard</h1>
+    </div>
   )
 }
 

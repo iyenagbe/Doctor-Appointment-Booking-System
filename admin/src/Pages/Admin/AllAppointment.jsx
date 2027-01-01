@@ -4,7 +4,9 @@ const AllAppointment = () => {
 
 
   return (
-    <>first</>
+    <div>
+        <h1>All Appointments</h1>
+    </div>
   )
 }
 

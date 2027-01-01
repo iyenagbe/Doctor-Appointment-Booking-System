@@ -4,7 +4,9 @@ const AddDoctor = () => {
 
 
   return (
-    <>first</>
+    <div>
+        <h1>Add Doctor</h1>
+    </div>
   )
 }
 
